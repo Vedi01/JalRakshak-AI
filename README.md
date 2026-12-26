@@ -1,50 +1,108 @@
 # JalRakshak AI
 
-An AI-based water monitoring project for college campuses.
+An AI-based water monitoring and leak detection system for college campuses.
 
-**Status:** Concept and planning stage
+**Status:** Working software prototype | Hardware validation pending
 
 ## About the Project
 
-I started working on this idea to explore how AI could help reduce water wastage on college campuses.
+I started JalRakshak AI to explore how artificial intelligence could help reduce water wastage on college campuses.
 
-The aim is to detect unusual water consumption, identify possible leaks and notify maintenance staff before more water is wasted.
+The project uses machine learning to identify unusual water consumption patterns and flag suspected leaks for maintenance inspection.
 
-## How It Works
+## Project Website
 
-1. Collect water flow and tank level data using an ESP32 and sensors.
-2. Use an Isolation Forest model to identify unusual consumption patterns.
-3. Send alerts to maintenance staff for verification.
+https://vedi01.github.io/JalRakshak-AI/
 
-## Tools and Technologies
+## Features
 
-- ESP32
-- Water flow and tank level sensors
+- Simulated water consumption dataset
+- Machine learning-based anomaly detection
+- Time-aware water consumption analysis
+- Interactive monitoring dashboard
+- Suspected leakage alerts
+- Date-based filtering
+- Model performance comparison
+- Downloadable monitoring reports
+
+## Technologies Used
+
 - Python
+- Pandas
+- NumPy
 - Scikit-learn
 - Isolation Forest
+- Matplotlib
+- Plotly
+- Streamlit
+- HTML and CSS
 
-## Testing Plan
+## Model Performance
 
-I plan to test the prototype in a hostel washroom by comparing water consumption over two 14-day periods, before and after implementation.
+The initial model struggled to distinguish normal peak-hour consumption from actual simulated leakage.
 
-The system will also require manual verification to avoid false leak alerts.
+Version 2 incorporates time-aware features and expected consumption patterns to improve detection.
 
-## Estimated Cost
+| Metric | Version 1 | Version 2 |
+|---|---:|---:|
+| Precision | 0% | 97.70% |
+| Recall | 0% | 99.33% |
 
-Approximately INR 1,500 for the demonstration prototype, using an existing laptop.
+These results are based on simulated data and do not represent validated real-world performance.
 
-## Progress
+## Detection Results
 
-- [x] Problem identification
-- [x] Concept development
-- [ ] Hardware setup
-- [ ] Data collection
-- [ ] Model development
-- [ ] Prototype testing
+### Version 1
 
-## Author
+![Initial Model](leak_detection_graph.png)
 
-Arun Bedi
+### Version 2
 
-[LinkedIn](https://www.linkedin.com/in/arun-bedi-a7b45a35a/)
+![Improved Model](leak_detection_v2.png)
+
+## How to Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Vedi01/JalRakshak-AI.git
+cd JalRakshak-AI
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Launch the dashboard:
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+## Future Development
+
+- ESP32 integration
+- Physical water flow and tank level sensors
+- Real-time data collection
+- Automated maintenance notifications
+- Campus pilot testing
+- Water savings estimation
+
+## Limitations
+
+The current prototype uses simulated sensor data. Suspected leaks require human verification. Real-world sensor testing and independent model validation are pending.
+
+## Development Approach
+
+AI-assisted coding tools were used during development, debugging and documentation.
+
+## Developer
+
+**Arun Bedi**
+
+B.Tech Biotechnology  
+Kanpur Institute of Technology
+
+This project is an independent learning initiative exploring artificial intelligence, IoT and environmental sustainability.
