@@ -7,6 +7,12 @@ An AI-based water monitoring and leak detection system for college campuses.
 ## About the Project
 
 I started JalRakshak AI to explore how artificial intelligence could help reduce water wastage on college campuses.
+## Live Demo
+
+- [Launch Interactive Dashboard](https://jalrakshak01.streamlit.app)
+- [Project Website](https://vedi01.github.io/JalRakshak-AI/)
+
+The dashboard demonstrates AI-based water consumption monitoring and suspected leak detection using simulated sensor data.
 
 The project uses machine learning to identify unusual water consumption patterns and flag suspected leaks for maintenance inspection.
 
