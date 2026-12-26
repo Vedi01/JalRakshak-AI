@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JalRakshak AI is a proposed student-built water monitoring and conservation prototype for college campuses.">
+  <meta name="author" content="Arun Bedi">
+  <title>JalRakshak AI | Campus Water Monitoring</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: linear-gradient(135deg, #ecfeff, #ecfdf5);
+      color: #334155;
+      line-height: 1.6;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(15, 118, 110, 0.08);
+    }
+
+    header {
+      background: linear-gradient(120deg, #075985, #0f766e, #047857);
+      color: white;
+      padding: 32px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h1 {
+      font-size: 36px;
+      letter-spacing: -1.5px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #ccfbf1;
+      margin-top: 8px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 5px 12px;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    button {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    main {
+      padding: 28px;
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 12px;
+      color: #0f766e;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      color: #134e4a;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+
+    .panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .overview {
+      background: #f0fdfa;
+      border-left: 4px solid #0d9488;
+    }
+
+    .pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .node {
+      flex: 1;
+      min-width: 0;
+      padding: 16px 8px;
+      background: white;
+      border: 1px solid #ccfbf1;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .node svg {
+      width: 34px;
+      height: 34px;
+      color: #0f766e;
+      margin-bottom: 8px;
+    }
+
+    .node strong {
+      display: block;
+      font-size: 12px;
+      color: #134e4a;
+    }
+
+    .arrow {
+      color: #0d9488;
+      font-size: 20px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .step {
+      border: 1px solid #ccfbf1;
+      border-radius: 12px;
+      padding: 16px;
+      background: #f0fdfa;
+    }
+
+    .number {
+      width: 25px;
+      height: 25px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f766e;
+      color: white;
+      border-radius: 50%;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: #ecfeff;
+      border: 1px solid #bae6fd;
+      color: #075985;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .formula {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      color: #065f46;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .budget {
+      background: #0f766e;
+      color: white;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .budget h2 {
+      color: #ccfbf1;
+    }
+
+    .amount {
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .budget p {
+      color: #ccfbf1;
+      font-size: 12px;
+    }
+
+    footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 20px 28px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer strong {
+      color: #134e4a;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    a {
+      color: #0f766e;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      header {
+        padding: 22px;
+      }
+
+      main {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .steps,
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .node {
+        padding: 10px 3px;
+      }
+
+      .node svg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .node strong {
+        font-size: 10px;
+      }
+
+      .arrow {
+        font-size: 14px;
+      }
+
+      .pipeline {
+        gap: 4px;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .container {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+
+      header {
+        padding: 18px;
+      }
+
+      main {
+        padding: 14px;
+      }
+
+      section {
+        margin-bottom: 12px;
+        break-inside: avoid;
+      }
+
+      .panel,
+      .step,
+      .budget {
+        padding: 10px;
+      }
+
+      p {
+        font-size: 11px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      h2 {
+        font-size: 10px;
+      }
+
+      h3 {
+        font-size: 13px;
+      }
+
+      button {
+        display: none;
+      }
+
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .two-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      footer {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>JalRakshak AI</h1>
+          <p class="subtitle">
+            AI-Based Campus Water Monitoring
+          </p>
+        </div>
+
+        <button type="button" onclick="window.print()">
+          Print / PDF
+        </button>
+      </div>
+
+      <span class="status">Proposed Student Prototype</span>
+    </header>
+
+    <main>
+
+      <section class="panel overview">
+        <h2>Project Overview</h2>
+        <p>
+          JalRakshak AI explores how sensor data and machine
+          learning can help reduce water wastage on college
+          campuses by identifying unusual consumption,
+          detecting possible leaks and notifying maintenance
+          staff.
+        </p>
+      </section>
+
+      <section>
+        <h2>System Architecture</h2>
+
+        <div class="pipeline panel">
+
+          <div class="node">
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.5">
+              <path d="M24 5C24 5 10 21 10 30
+                       A14 14 0 0 0 38 30
+                       C38 21 24 5 24 5Z"/>
+              <path d="M17 31Q18 37 24 37"/>
+            </svg>
+            <strong>Water Sensors</strong>
+          </div>
+
+          <span class="arrow">→</span>
+
+          <div class="node">
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.5">
+              <rect x="12" y="8" width="24" height="32" rx="4"/>
+              <rect x="18" y="15" width="12" height="12" rx="2"/>
+              <path d="M6 15H12M6 24H12M6 33H12
+                       M36 15H42M36 24H42M36 33H42"/>
+            </svg>
+            <strong>ESP32</strong>
+          </div>
+
+          <span class="arrow">→</span>
+
+          <div class="node">
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.5">
+              <rect x="8" y="7" width="32" height="26" rx="3"/>
+              <path d="M4 39H44M15 25L21 19L26 23L33 13"/>
+            </svg>
+            <strong>AI Model</strong>
+          </div>
+
+          <span class="arrow">→</span>
+
+          <div class="node">
+            <svg viewBox="0 0 48 48" fill="none"
+                 stroke="currentColor" stroke-width="2.5">
+              <path d="M24 7C17 7 13 13 13 20V28L8 34
+                       H40L35 28V20C35 13 31 7 24 7Z"/>
+              <path d="M19 39Q24 44 29 39"/>
+            </svg>
+            <strong>Staff Alert</strong>
+          </div>
+
+        </div>
+      </section>
+
+      <section>
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+          <div class="step">
+            <span class="number">1</span>
+            <h3>Collect</h3>
+            <p>
+              An ESP32 records water flow and tank level
+              readings with timestamps.
+            </p>
+          </div>
+
+          <div class="step">
+            <span class="number">2</span>
+            <h3>Learn</h3>
+            <p>
+              An Isolation Forest model identifies unusual
+              water consumption patterns using sensor data
+              and historical usage information.
+            </p>
+          </div>
+
+          <div class="step">
+            <span class="number">3</span>
+            <h3>Alert</h3>
+            <p>
+              Suspected leaks are reported to maintenance
+              staff for manual verification.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Required Data</h2>
+
+        <div class="tags">
+          <span class="tag">Water Flow</span>
+          <span class="tag">Tank Levels</span>
+          <span class="tag">Historical Usage</span>
+          <span class="tag">Timestamps</span>
+          <span class="tag">Hostel Occupancy</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Proposed Pilot Test</h2>
+
+        <p>
+          The prototype will be tested in one hostel washroom
+          by comparing 14 days of baseline water consumption
+          with 14 days of post-implementation consumption
+          under comparable occupancy conditions.
+        </p>
+
+        <div class="formula">
+          Estimated Water Savings (L) =
+          Baseline Consumption − Actual Consumption
+        </div>
+      </section>
+
+      <section class="two-columns">
+
+        <div class="panel">
+          <h2>Limitations</h2>
+          <p>
+            Unusual water consumption does not always indicate
+            a leak. Human verification is required to reduce
+            false alerts. The system has not yet been validated
+            through real-world testing.
+          </p>
+        </div>
+
+        <div class="budget">
+          <h2>Estimated Prototype Budget</h2>
+          <div class="amount">₹2,500</div>
+          <p>
+            Approximate demonstration cost, including ESP32,
+            sensors and wiring. Existing laptop excluded.
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <div>
+        <strong>Arun Bedi</strong>
+        <p>Independent Student Project</p>
+      </div>
+
+      <div>
+        <a href="https://github.com/Vedi01/JalRakshak-AI"
+           target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+
+        &nbsp; · &nbsp;
+
+        <a href="https://www.linkedin.com/in/arun-bedi-a7b45a35a/"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
